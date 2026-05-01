@@ -1,0 +1,103 @@
+Crée un portfolio numérique professionnel complet en HTML, CSS et JavaScript pur (sans framework), selon les spécifications suivantes :
+
+🎯 Contexte
+C'est le portfolio de développement professionnel d'un étudiant de l'ISEFC (Institut Supérieur de l'Éducation et de la Formation Continue, Tunisie), dans le cadre du module "Technique du Portfolio" enseigné par M. Zied TRABELSI. Le portfolio suit la structure pédagogique : Intention → Collecte → Sélection → Justification → Réflexion → Projection → Présentation.
+
+🎨 Design
+
+Thème : Professionnel académique, inspiré de l'éducation. Palette : bleu profond (#1a3a5c) + orange accent (#e85d04) + blanc cassé (#f8f5f0), en référence aux couleurs du logo ISEFC.
+Typographie : Utilise Google Fonts — Playfair Display pour les titres (serif élégant), Source Sans 3 pour le corps du texte.
+Navbar fixe en haut avec les liens : Accueil | Mon Projet | Diagnostic | Solution | Évaluation & Projection.
+Design responsive (mobile-first).
+Animations subtiles d'entrée (fade-in au scroll avec IntersectionObserver).
+Chaque page doit avoir un hero banner avec titre et sous-titre.
+
+
+📄 Pages à créer (5 fichiers HTML séparés)
+1. index.html — Page d'accueil
+
+Navbar avec logo texte "Mon Portfolio PDP" et liens vers toutes les pages.
+Section Hero : "Mot de bienvenue" à gauche + placeholder image auteur à droite (tag <img src="assets/images/auteur.jpg" alt="Photo de l'auteur">).
+Section "Je me présente" : 3 accordéons cliquables (JS) : Carrière académique | Expérience professionnelle | Compétences.
+Section "Mon Institution" : Texte descriptif + placeholder logo (<img src="assets/images/isefc-logo.png">) + iframe Google Maps de l'ISEFC Tunis.
+Footer avec nom, année, institution.
+
+2. mon-projet.html — Mon Projet
+
+Section Hero : "Mon Projet de Développement Professionnel".
+Bloc Intitulé du projet : Champ pour le titre du projet (affiché en grand).
+Section Organisation : 4 cartes cliquables en grille représentant : Objectif 1 | Objectif 2 | Objectif 3 | Objectif N — chaque carte avec icône, titre et description courte.
+Navigation rapide (4 boutons) vers les pages : Diagnostic | Solution | Évaluation | Projection.
+
+3. diagnostic.html — Diagnostic
+
+Section Hero : "Diagnostic — Contexte de départ".
+Bloc description : Zone de texte stylisée "Description du contexte / Problème à résoudre".
+Section Traces : Grille de 3 cartes "Trace" (Trace 1, Trace 2, Trace N) avec :
+
+Icône de document.
+Titre de la trace.
+Bouton "Voir le PDF" qui ouvre un modal avec <iframe src="assets/pdfs/trace1.pdf"> pour afficher le PDF dans la page.
+Bouton "Télécharger" (<a href="assets/pdfs/trace1.pdf" download>).
+Placeholder image cliquable (<img src="assets/images/trace1.jpg">).
+
+
+Section Réflexion : Bloc stylisé avec icône stylo, titre "Analyse des traces" et texte de réflexion.
+
+4. solution.html — Solution Proposée
+
+Section Hero : "Solution Proposée".
+Bloc description de la solution + planning (timeline verticale stylisée avec étapes numérotées).
+Section Traces/Illustrations : même structure que diagnostic (3 cartes avec PDF viewer modal + images).
+Section Réflexion : Bloc "Justification de la démarche par rapport au diagnostic".
+
+5. evaluation.html — Évaluation & Projection
+
+Section Hero : "Évaluation & Projection".
+Bloc Évaluation : "Effets de la démarche" avec zone de texte stylisée.
+Section Traces : même structure (3 cartes avec PDF viewer modal + images).
+Section Réflexion & Projection : Bloc en 2 colonnes — Réflexion (regard critique) | Projection (plan d'action : 3 décisions concrètes avec icône flèche, action, échéance, indicateur).
+
+
+⚙️ Fonctionnalités JavaScript (dans js/main.js)
+
+Navbar active : Mettre en surbrillance le lien de la page courante.
+Accordéons (page accueil) : clic pour ouvrir/fermer avec animation CSS max-height.
+Modal PDF Viewer :
+
+Fond sombre semi-transparent.
+<iframe> centré affichant le PDF.
+Bouton ✕ pour fermer.
+Fermeture en cliquant en dehors du modal.
+Compatible avec tous les navigateurs modernes.
+
+
+Galerie d'images : clic sur une image → lightbox plein écran avec navigation prev/next.
+Animations au scroll : IntersectionObserver pour faire apparaître les sections en fade-in.
+Barre de progression : fine barre de lecture en haut de page (scroll indicator).
+
+
+🗂️ Structure des fichiers à créer
+portfolio/
+├── index.html
+├── mon-projet.html
+├── diagnostic.html
+├── solution.html
+├── evaluation.html
+├── css/
+│   └── style.css
+├── js/
+│   └── main.js
+└── assets/
+    ├── images/        ← (dossier vide, placeholder avec balises img)
+    └── pdfs/          ← (dossier vide, PDF linkés via balises)
+
+📌 Règles importantes
+
+Pas de framework (pas de React, Vue, Bootstrap). HTML/CSS/JS vanilla uniquement.
+Utiliser des CSS Variables pour toutes les couleurs et polices.
+Les images sont référencées avec des chemins relatifs (assets/images/nom.jpg). Si l'image n'existe pas encore, afficher un placeholder élégant avec fond coloré et texte centré (en CSS pur, sans image externe).
+Les PDFs sont dans assets/pdfs/. Le viewer modal doit fonctionner avec n'importe quel fichier mis dans ce dossier.
+Chaque page doit inclure la même navbar et le même footer (via du JS fetch ou copier-coller le même HTML dans chaque fichier).
+Le code doit être commenté en français pour faciliter la personnalisation.
+Tout le texte de contenu est en français.
