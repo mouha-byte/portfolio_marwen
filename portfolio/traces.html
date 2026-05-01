@@ -49,13 +49,6 @@
           >
             عرض الوثيقة الكاملة
           </button>
-          <a
-            class="btn btn-outline"
-            href="assets/pdfs/portfolio_mourouane_becharf_document_complet.pdf"
-            download
-          >
-            تحميل الوثيقة الكاملة
-          </a>
         </div>
       </section>
 
@@ -77,12 +70,6 @@
               >
                 عرض PDF
               </button>
-              <a
-                class="btn btn-outline"
-                href="assets/pdfs/portfolio_mourouane_becharf_document_complet.pdf"
-                download
-                >تحميل</a
-              >
             </div>
           </article>
 
@@ -101,9 +88,6 @@
               >
                 عرض PDF
               </button>
-              <a class="btn btn-outline" href="assets/pdfs/pacte-vivre-ensemble.pdf" download
-                >تحميل</a
-              >
             </div>
           </article>
 
@@ -137,11 +121,37 @@
             <div class="trace-actions">
               <button
                 type="button"
+                class="btn btn-primary open-image"
+                data-image="assets/images/image4.jpg"
+                data-title="صورة شهادة مشاركة"
+              >
+                عرض صورة الشهادة
+              </button>
+              <button
+                type="button"
                 class="btn btn-primary open-pdf"
                 data-pdf="assets/pdfs/certification-002.pdf"
                 data-title="شهادة مشاركة"
               >
                 عرض PDF
+              </button>
+            </div>
+          </article>
+
+          <article class="trace-card">
+            <div class="trace-header">
+              <span class="doc-icon">تق</span>
+              <h3>تقرير  </h3>
+            </div>
+            <p>صورة التقرير المرفق بملف الشهادات والتكوين.</p>
+            <div class="trace-actions">
+              <button
+                type="button"
+                class="btn btn-primary open-image"
+                data-image="assets/images/image6.jpg"
+                data-title="تقرير مرفق بالشهادات"
+              >
+                عرض التقرير
               </button>
             </div>
           </article>
@@ -308,11 +318,15 @@
               <span class="doc-icon">MP4</span>
               <h3>فيديو محفوظ ضمن الأصول الرقمية</h3>
             </div>
-            <div class="video-frame">
-              <video controls preload="metadata">
-                <source src="assets/db9bd730-0562-4d0a-a7f2-e25b1b7061a2.mp4" type="video/mp4" />
-                المتصفح لا يدعم تشغيل الفيديو.
-              </video>
+            <div class="trace-actions">
+              <button
+                type="button"
+                class="btn btn-primary open-video"
+                data-video="assets/db9bd730-0562-4d0a-a7f2-e25b1b7061a2.mp4"
+                data-title="فيديو محفوظ ضمن الأصول الرقمية"
+              >
+                عرض الفيديو
+              </button>
             </div>
             <p>ملف فيديو مرفق ضمن أصول الموقع لتوثيق جانب من التواصل أو العرض الرقمي.</p>
           </article>
@@ -336,12 +350,6 @@
               >
                 عرض الوثيقة
               </button>
-              <a
-                class="btn btn-outline"
-                href="assets/pdfs/collaboration-philippe-meirieu.pdf"
-                download
-                >تحميل</a
-              >
             </div>
           </article>
         </div>
@@ -369,20 +377,31 @@
       </div>
     </div>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="إغلاق المعرض">
-        &times;
-      </button>
-      <button type="button" class="lightbox__prev" id="lightboxPrev" aria-label="الصورة السابقة">
-        السابق
-      </button>
-      <figure>
-        <img id="lightboxImage" src="" alt="صورة مكبرة" />
-        <figcaption id="lightboxCaption"></figcaption>
-      </figure>
-      <button type="button" class="lightbox__next" id="lightboxNext" aria-label="الصورة التالية">
-        التالي
-      </button>
+    <div class="image-modal" id="imageModal" aria-hidden="true">
+      <div class="image-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+        <button type="button" class="image-modal__close" id="imageModalClose" aria-label="إغلاق">
+          &times;
+        </button>
+        <h3 id="imageModalTitle">عرض الصورة</h3>
+        <img id="imageModalImage" src="" alt="" />
+        <p class="image-modal__fallback" id="imageModalFallback" hidden>
+          الصورة غير موجودة حاليا في مجلد الموقع.
+        </p>
+      </div>
     </div>
+
+    <div class="video-modal" id="videoModal" aria-hidden="true">
+      <div class="video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+        <button type="button" class="video-modal__close" id="videoModalClose" aria-label="إغلاق">
+          &times;
+        </button>
+        <h3 id="videoModalTitle">عرض الفيديو</h3>
+        <video id="videoModalVideo" controls preload="metadata">
+          <source id="videoModalSource" src="" type="video/mp4" />
+          المتصفح لا يدعم تشغيل الفيديو.
+        </video>
+      </div>
+    </div>
+
   </body>
 </html>

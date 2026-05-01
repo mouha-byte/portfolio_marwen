@@ -208,6 +208,10 @@ main {
   max-height: 360px;
 }
 
+.card-video {
+  margin-top: 0.85rem;
+}
+
 .media-frame::after {
   content: attr(data-placeholder);
   position: absolute;
@@ -365,6 +369,55 @@ main {
 
 .trace-meta strong {
   color: var(--color-blue);
+}
+
+.institution-gallery {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.institution-gallery__item {
+  margin: 0;
+  overflow: hidden;
+  min-height: 180px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: #eef3f7;
+}
+
+.institution-gallery__item img {
+  width: 100%;
+  height: 100%;
+  min-height: 180px;
+  object-fit: cover;
+}
+
+.institution-gallery__item--logo {
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+}
+
+.institution-gallery__item--logo img {
+  width: min(220px, 76%);
+  height: auto;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.trace-media,
+.certificate-report {
+  margin-top: 0.85rem;
+}
+
+.certificate-report {
+  min-height: 360px;
+}
+
+.certificate-report img {
+  object-fit: contain;
+  background: #ffffff;
 }
 
 .trace-actions {
@@ -570,6 +623,8 @@ main {
 }
 
 .pdf-modal,
+.image-modal,
+.video-modal,
 .lightbox {
   position: fixed;
   inset: 0;
@@ -582,11 +637,15 @@ main {
 }
 
 .pdf-modal.is-open,
+.image-modal.is-open,
+.video-modal.is-open,
 .lightbox.is-open {
   display: flex;
 }
 
-.pdf-modal__dialog {
+.pdf-modal__dialog,
+.image-modal__dialog,
+.video-modal__dialog {
   width: min(980px, 100%);
   max-height: 90vh;
   padding: 0.85rem;
@@ -597,12 +656,16 @@ main {
   position: relative;
 }
 
-.pdf-modal__dialog h3 {
+.pdf-modal__dialog h3,
+.image-modal__dialog h3,
+.video-modal__dialog h3 {
   margin: 0.35rem 0.2rem;
   color: var(--color-blue);
 }
 
 .pdf-modal__close,
+.image-modal__close,
+.video-modal__close,
 .lightbox__close,
 .lightbox__prev,
 .lightbox__next {
@@ -613,7 +676,9 @@ main {
   cursor: pointer;
 }
 
-.pdf-modal__close {
+.pdf-modal__close,
+.image-modal__close,
+.video-modal__close {
   position: absolute;
   top: 0.55rem;
   inset-inline-end: 0.55rem;
@@ -626,6 +691,35 @@ main {
   height: min(72vh, 680px);
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
+}
+
+.image-modal img {
+  width: 100%;
+  max-height: 74vh;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  object-fit: contain;
+  background: #f5f7f9;
+}
+
+.image-modal__fallback {
+  margin: 0;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+  color: var(--color-blue);
+  background: #f5f7f9;
+  text-align: center;
+  font-weight: 800;
+}
+
+.video-modal video {
+  display: block;
+  width: 100%;
+  max-height: 74vh;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: #0f2d4d;
 }
 
 .lightbox {
@@ -707,6 +801,7 @@ main {
 
   .card-grid,
   .grid.objectifs,
+  .institution-gallery,
   .pillar-grid,
   .axis-grid,
   .trace-grid {

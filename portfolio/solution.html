@@ -101,12 +101,15 @@
             <span class="doc-icon">مح</span>
             <h3>Trace 2 : محضر اجتماع مجلس إدارة المبيت</h3>
           </div>
-          <div class="media-frame" data-placeholder="محضر اجتماع مجلس إدارة المبيت">
-            <img
-              class="gallery-image"
-              src="assets/images/atelier-1.jpg"
-              alt="محضر اجتماع مجلس إدارة المبيت مع الإمضاءات والختم"
-            />
+          <div class="trace-actions">
+            <button
+              type="button"
+              class="btn btn-primary open-image"
+              data-image="assets/images/atelier-1.jpg"
+              data-title="محضر اجتماع مجلس إدارة المبيت"
+            >
+              عرض الصورة
+            </button>
           </div>
           <p>
             يمثل هذا المحضر دليلاً مادياً على تأسيس مجلس إدارة المبيت، وهو
@@ -124,12 +127,15 @@
               <span class="doc-icon">01</span>
               <h3>Trace 1 : مقترحات التلاميذ لبناء ميثاق العيش المشترك</h3>
             </div>
-            <div class="media-frame" data-placeholder="مقترحات التلاميذ">
-              <img
-                class="gallery-image"
-                src="assets/images/atelier-2.jpg"
-                alt="مقترحات التلاميذ لبناء ميثاق العيش المشترك"
-              />
+            <div class="trace-actions">
+              <button
+                type="button"
+                class="btn btn-primary open-image"
+                data-image="assets/images/atelier-2.jpg"
+                data-title="مقترحات التلاميذ لبناء ميثاق العيش المشترك"
+              >
+                عرض الصورة
+              </button>
             </div>
             <p>
               هذه الوثائق تمثل اقتراحات التلاميذ خلال مرحلة بناء ميثاق العيش
@@ -143,12 +149,15 @@
               <span class="doc-icon">اق</span>
               <h3>وثائق أصلية بخط اليد</h3>
             </div>
-            <div class="media-frame" data-placeholder="وثيقة بخط اليد">
-              <img
-                class="gallery-image"
-                src="assets/images/atelier-3.jpg"
-                alt="وثيقة أصلية بخط اليد مرتبطة بمجلس إدارة المبيت"
-              />
+            <div class="trace-actions">
+              <button
+                type="button"
+                class="btn btn-primary open-image"
+                data-image="assets/images/atelier-3.jpg"
+                data-title="وثيقة أصلية بخط اليد مرتبطة بمجلس إدارة المبيت"
+              >
+                عرض الصورة
+              </button>
             </div>
             <p>
               تمثل هذه الوثائق الأصلية بخط اليد دليلاً مادياً على المشاركة
@@ -244,20 +253,18 @@
       </div>
     </div>
 
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-      <button type="button" class="lightbox__close" id="lightboxClose" aria-label="إغلاق المعرض">
-        &times;
-      </button>
-      <button type="button" class="lightbox__prev" id="lightboxPrev" aria-label="الصورة السابقة">
-        السابق
-      </button>
-      <figure>
-        <img id="lightboxImage" src="" alt="صورة مكبرة" />
-        <figcaption id="lightboxCaption"></figcaption>
-      </figure>
-      <button type="button" class="lightbox__next" id="lightboxNext" aria-label="الصورة التالية">
-        التالي
-      </button>
+    <div class="image-modal" id="imageModal" aria-hidden="true">
+      <div class="image-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="imageModalTitle">
+        <button type="button" class="image-modal__close" id="imageModalClose" aria-label="إغلاق">
+          &times;
+        </button>
+        <h3 id="imageModalTitle">عرض الصورة</h3>
+        <img id="imageModalImage" src="" alt="" />
+        <p class="image-modal__fallback" id="imageModalFallback" hidden>
+          الصورة غير موجودة حاليا في مجلد الموقع.
+        </p>
+      </div>
     </div>
+
   </body>
 </html>

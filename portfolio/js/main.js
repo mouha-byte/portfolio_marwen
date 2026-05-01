@@ -6,6 +6,8 @@ document.addEventListener("DOMContentLoaded", () => {
   setupProjectTitleMirror();
   setupInteractiveCards();
   setupPdfModal();
+  setupImageModal();
+  setupVideoModal();
   setupPdfDownloadFallbacks();
   setupLightbox();
   setupScrollAnimations();
@@ -201,6 +203,116 @@ function setupPdfModal() {
     button.addEventListener("click", async () => {
       const resolvedPdf = await resolveWithFallback(button.dataset.pdf, button.dataset.pdfFallback);
       openModal(resolvedPdf, button.dataset.title);
+    });
+  });
+
+  closeButton.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+}
+
+function setupImageModal() {
+  // Ouvre une image locale dans une fenetre modale centrale.
+  const modal = document.getElementById("imageModal");
+  const image = document.getElementById("imageModalImage");
+  const title = document.getElementById("imageModalTitle");
+  const closeButton = document.getElementById("imageModalClose");
+  const fallback = document.getElementById("imageModalFallback");
+  const triggers = document.querySelectorAll(".open-image");
+
+  if (!modal || !image || !title || !closeButton || !fallback || !triggers.length) {
+    return;
+  }
+
+  const openModal = (imagePath, label) => {
+    fallback.hidden = true;
+    image.hidden = false;
+    image.src = imagePath;
+    image.alt = label || "Image";
+    title.textContent = label || "عرض الصورة";
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+  };
+
+  const closeModal = () => {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    image.src = "";
+    image.alt = "";
+    fallback.hidden = true;
+    image.hidden = false;
+    document.body.classList.remove("no-scroll");
+  };
+
+  image.addEventListener("error", () => {
+    image.hidden = true;
+    fallback.hidden = false;
+  });
+
+  triggers.forEach((button) => {
+    button.addEventListener("click", () => {
+      openModal(button.dataset.image, button.dataset.title);
+    });
+  });
+
+  closeButton.addEventListener("click", closeModal);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      closeModal();
+    }
+  });
+}
+
+function setupVideoModal() {
+  // Ouvre une video locale dans une fenetre modale centrale.
+  const modal = document.getElementById("videoModal");
+  const video = document.getElementById("videoModalVideo");
+  const source = document.getElementById("videoModalSource");
+  const title = document.getElementById("videoModalTitle");
+  const closeButton = document.getElementById("videoModalClose");
+  const triggers = document.querySelectorAll(".open-video");
+
+  if (!modal || !video || !source || !title || !closeButton || !triggers.length) {
+    return;
+  }
+
+  const openModal = (videoPath, label) => {
+    source.src = videoPath;
+    title.textContent = label || "عرض الفيديو";
+    video.load();
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+  };
+
+  const closeModal = () => {
+    video.pause();
+    source.src = "";
+    video.load();
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+  };
+
+  triggers.forEach((button) => {
+    button.addEventListener("click", () => {
+      openModal(button.dataset.video, button.dataset.title);
     });
   });
 
