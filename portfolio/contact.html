@@ -56,6 +56,14 @@
             المبيت، والرفاه المدرسي للتلاميذ الرياضيين.
           </p>
           <div class="trace-actions">
+            <button
+              type="button"
+              class="btn btn-primary open-pdf"
+              data-pdf="assets/بطاقة تعريف شخصية مروان بشارف.pdf"
+              data-title="بطاقة تعريف شخصية مروان بشارف"
+            >
+              عرض بطاقة التعريف
+            </button>
             <a class="btn btn-primary" href="mailto:becharefmarwen19841984@gmail.com">
               البريد الإلكتروني
             </a>
@@ -184,5 +192,15 @@
     <button class="back-to-top" type="button" data-back-to-top aria-label="العودة إلى الأعلى">
       ↑
     </button>
+
+    <div class="pdf-modal" id="pdfModal" aria-hidden="true">
+      <div class="pdf-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+        <button type="button" class="pdf-modal__close" id="pdfModalClose" aria-label="إغلاق">
+          &times;
+        </button>
+        <h3 id="pdfModalTitle">عرض الوثيقة</h3>
+        <iframe id="pdfFrame" title="عارض PDF"></iframe>
+      </div>
+    </div>
   </body>
 </html>
